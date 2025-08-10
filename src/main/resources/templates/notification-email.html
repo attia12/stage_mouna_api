@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Notification</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .priority-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .notification-content {
+            background-color: #f8f9fa;
+            border-left: 4px solid;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">Industrial Notification System</div>
+    </div>
+
+    <h2>Bonjour <span th:text="${userName}"></span>,</h2>
+
+    <p>Vous avez reçu une nouvelle notification:</p>
+
+    <div class="priority-badge" th:style="'background-color: ' + ${priorityColor}">
+        <span th:text="${priority}"></span>
+    </div>
+
+    <div class="notification-content" th:style="'border-left-color: ' + ${priorityColor}">
+        <h3>Type: <span th:text="${notificationType}"></span></h3>
+        <p th:text="${message}"></p>
+        <div class="meta-info">
+            <span>Date: <span th:text="${createdAt}"></span></span>
+        </div>
+    </div>
+
+    <a th:href="${frontendUrl + '/notifications/' + notificationId}" class="button">
+        Voir la notification
+    </a>
+
+    <div class="footer">
+        <p>Cet email a été envoyé automatiquement. Merci de ne pas y répondre.</p>
+        <p>© 2024 Industrial Notification System. Tous droits réservés.</p>
+    </div>
+</div>
+</body>
+</html>
