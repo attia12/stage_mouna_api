@@ -92,28 +92,22 @@ public class NotificationService {
         User currentUser = userRepository.findByEmailIgnoreCase(auth.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        Sort sort = Sort.by(
-                filter.getSortDirection().equalsIgnoreCase("ASC")
-                        ? Sort.Direction.ASC
-                        : Sort.Direction.DESC,
-                filter.getSortBy()
-        );
-
-        Pageable pageable = PageRequest.of(filter.getPage(), filter.getSize(), sort);
+        Pageable pageable = PageRequest.of(filter.getPage(), filter.getSize());
 
         Page<NotificationUser> notifications = notificationUserRepository.findByUserIdWithFilters(
                 currentUser.getId(),
                 filter.getStatus(),
                 filter.getType(),
                 filter.getPriority(),
+                filter.getStartDate() != null,  // hasStartDate
                 filter.getStartDate(),
+                filter.getEndDate() != null,    // hasEndDate
                 filter.getEndDate(),
                 pageable
         );
 
         return notifications.map(this::convertToResponseDTO);
     }
-
     /**
      * Mark notification as read
      */
@@ -175,14 +169,16 @@ public class NotificationService {
         long readCount = notificationUserRepository
                 .countByUserIdAndStatus(currentUser.getId(), NotificationStatus.READ);
 
-        // Count urgent unread
+        // Count urgent unread - Fixed parameters
         Page<NotificationUser> urgentUnread = notificationUserRepository.findByUserIdWithFilters(
                 currentUser.getId(),
                 NotificationStatus.UNREAD,
                 null,
                 Priority.URGENT,
-                null,
-                null,
+                false,  // hasStartDate
+                null,   // startDate
+                false,  // hasEndDate
+                null,   // endDate
                 PageRequest.of(0, Integer.MAX_VALUE)
         );
 
@@ -193,7 +189,6 @@ public class NotificationService {
                 .urgentUnreadCount(urgentUnread.getTotalElements())
                 .build();
     }
-
     /**
      * Create system notification (for automated alerts)
      */

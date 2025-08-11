@@ -92,30 +92,16 @@ public class NotificationService {
         User currentUser = userRepository.findByEmailIgnoreCase(auth.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Handle null/empty sortBy and sortDirection gracefully
-        String sortBy = (filter.getSortBy() != null && !filter.getSortBy().isBlank())
-                ? filter.getSortBy()
-                : "createdAt";
-
-        Sort.Direction direction = (filter.getSortDirection() != null
-                && filter.getSortDirection().equalsIgnoreCase("ASC"))
-                ? Sort.Direction.ASC
-                : Sort.Direction.DESC;
-
-        Sort sort = Sort.by(direction, sortBy);
-
-        // Default page = 0, size = 10 if not set
-        int page = 0;
-        int size = 10;
-
-        Pageable pageable = PageRequest.of(page, size, sort);
+        Pageable pageable = PageRequest.of(filter.getPage(), filter.getSize());
 
         Page<NotificationUser> notifications = notificationUserRepository.findByUserIdWithFilters(
                 currentUser.getId(),
                 filter.getStatus(),
                 filter.getType(),
                 filter.getPriority(),
+                filter.getStartDate() != null,  // hasStartDate
                 filter.getStartDate(),
+                filter.getEndDate() != null,    // hasEndDate
                 filter.getEndDate(),
                 pageable
         );

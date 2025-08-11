@@ -24,7 +24,7 @@ spring:
   mail:
     host: localhost
     port: 1025
-    username: mouna
+    username: mouna@example.com
     password: mouna
     properties:
       mail:
@@ -41,6 +41,14 @@ spring:
     mode: HTML
     encoding: UTF-8
     cache: false
+  data:
+    web:
+      pageable:
+        page-parameter: page
+        size-parameter: size
+    jackson:
+      serialization:
+        write-dates-as-timestamps: false
 
   task:
     execution:

@@ -24,4 +24,6 @@ public interface NotificationRepository extends JpaRepository<Notification, Stri
     List<Notification> findBySentBySystemTrue();
 
     List<Notification> findByCreatedById(String userId);
+
+    long countByCreatedAtAfter(LocalDateTime createdAt);
 }

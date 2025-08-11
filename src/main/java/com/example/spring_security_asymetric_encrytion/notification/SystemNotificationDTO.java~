@@ -1,0 +1,4 @@
+package com.example.spring_security_asymetric_encrytion.notification;
+
+public class SystemNotificationDTO {
+}
